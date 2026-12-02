@@ -43,6 +43,12 @@
     background: #f5f5f5 !important;
     color: #000 !important;
     border: 1px solid #ccc;
+    box-shadow: none;
+
+    .code-block-header {
+      background: transparent;
+      border-bottom-color: #ccc;
+    }
 
     pre,
     code,

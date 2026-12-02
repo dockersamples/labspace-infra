@@ -135,27 +135,3 @@ li {
     background: color-mix(in srgb, currentcolor 4%, transparent);
   }
 }
-
-div.code-block {
-  button.btn {
-    font-family: $font-family-sans-serif !important;
-  }
-
-  // The syntax highlighter sets its own font inline
-  code,
-  .flex-grow-1 {
-    font-family: $font-family-monospace !important;
-  }
-
-  // Give enough space for the copy button
-  > div {
-    &:has(+ .copy-button-container),
-    &:has(~ .copy-button-container) {
-      padding-right: 6rem !important;
-    }
-  }
-
-  .highlight-line {
-    background: rgba(255, 255, 255, 0.1);
-  }
-}

@@ -1,8 +1,4 @@
 import { useEffect, useState } from "react";
-import Button from "react-bootstrap/Button";
-import Spinner from "react-bootstrap/Spinner";
-import OverlayTrigger from "react-bootstrap/OverlayTrigger";
-import Tooltip from "react-bootstrap/Tooltip";
 
 export function CodeBlockAction({ icon, onClick, completedText, tooltip }) {
   const [running, setRunning] = useState(false);
@@ -11,44 +7,47 @@ export function CodeBlockAction({ icon, onClick, completedText, tooltip }) {
 
   useEffect(() => {
     if (!completed) return;
-    setTimeout(() => setCompleted(false), 2000);
+    const timeout = setTimeout(() => setCompleted(false), 2000);
+    return () => clearTimeout(timeout);
   }, [completed]);
 
+  const showCompleted = completed && !running && !hasError;
+  const tooltipText = hasError
+    ? "Something went wrong"
+    : showCompleted && completedText
+      ? completedText
+      : tooltip;
+
+  let content = <span className="material-symbols-outlined">{icon}</span>;
+  if (running) content = <span className="code-action-spinner" />;
+  else if (hasError)
+    content = (
+      <span className="material-symbols-outlined code-action-error">error</span>
+    );
+  else if (showCompleted && completedText)
+    content = <span className="material-symbols-outlined">check</span>;
+
   return (
-    <OverlayTrigger
-      placement="top"
-      overlay={(props) =>
-        tooltip ? (
-          <Tooltip id={`tooltip-${icon}`} {...props}>
-            {tooltip}
-          </Tooltip>
-        ) : (
-          <></>
-        )
-      }
+    <span
+      className={`code-action-wrap${showCompleted && completedText ? " is-completed" : ""}`}
+      data-tooltip={tooltipText}
     >
-      <Button
-        className="m-2"
-        variant="outline-light"
-        size="sm"
+      <button
+        type="button"
+        className="code-action-btn"
+        aria-label={tooltip}
+        disabled={running}
         onClick={() => {
+          setHasError(false);
           setRunning(true);
           onClick()
             .then(() => setCompleted(true))
             .catch(() => setHasError(true))
             .finally(() => setRunning(false));
         }}
-        disabled={running}
       >
-        {completed && completedText && <>{completedText}</>}
-        {running && <Spinner size="sm" />}
-        {hasError && <span className="text-danger">❌ Error</span>}
-        {(!completed || (completed && !completedText)) &&
-          !running &&
-          !hasError && (
-            <span className="material-symbols-outlined">{icon}</span>
-          )}
-      </Button>
-    </OverlayTrigger>
+        {content}
+      </button>
+    </span>
   );
 }
