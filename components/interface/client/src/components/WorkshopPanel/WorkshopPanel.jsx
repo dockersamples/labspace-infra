@@ -19,7 +19,7 @@ export function WorkshopPanel() {
     <div className="d-flex flex-column h-100">
       <WorkshopHeader />
       <div className="overflow-auto flex-grow-1">
-        <div className="workshop-body p-5 pt-3 pb-3">
+        <div className="workshop-body">
           <MarkdownRenderer key={`section-${activeSection.id}`}>
             {activeSection.content}
           </MarkdownRenderer>

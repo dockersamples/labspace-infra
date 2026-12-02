@@ -32,10 +32,7 @@ export function MarkdownRenderer({ children }) {
         img: RenderedImage,
         svg: RenderedSvg,
         table: ({ node, ...props }) => (
-          <table className="table table-sm table-striped" {...props} />
-        ),
-        tbody: ({ node, ...props }) => (
-          <tbody className="table-group-divider" {...props} />
+          <table className="md-table" {...props} />
         ),
         tablink: TabLink,
         filelink: FileLink,
