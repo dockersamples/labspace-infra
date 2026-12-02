@@ -1,0 +1,76 @@
+.workshop-header {
+  background-color: var(--bs-body-bg);
+
+  .min-w-0 {
+    min-width: 0;
+  }
+
+  .workshop-header-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+  }
+
+  .workshop-header-eyebrow {
+    color: var(--bs-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .workshop-header-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .workshop-header-count {
+    color: var(--bs-secondary-color);
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .workshop-header-current {
+    color: var(--bs-emphasis-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .workshop-progress {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .workshop-progress-segment {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 0.4rem;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--bs-tertiary-bg);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      transform 0.1s ease;
+
+    &.is-complete {
+      background-color: rgba(var(--bs-primary-rgb), 0.35);
+    }
+
+    &.is-current {
+      background-color: var(--bs-primary);
+    }
+
+    &:hover {
+      transform: scaleY(1.6);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--bs-primary);
+      outline-offset: 2px;
+    }
+  }
+}

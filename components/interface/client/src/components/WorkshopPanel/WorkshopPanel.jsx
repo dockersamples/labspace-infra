@@ -1,6 +1,7 @@
 import { useActiveSection, useWorkshop } from "../../WorkshopContext";
 import Button from "react-bootstrap/Button";
 import { MarkdownRenderer } from "./markdown/MarkdownRenderer";
+import { WorkshopHeader } from "./WorkshopHeader";
 import { WorkshopNav } from "./WorkshopNav";
 import "./WorkshopPanel.scss";
 
@@ -17,6 +18,7 @@ export function WorkshopPanel() {
 
   return (
     <div className="d-flex flex-column h-100">
+      <WorkshopHeader />
       <div className="overflow-auto flex-grow-1">
         <div className="workshop-body p-5 pt-3 pb-3">
           <MarkdownRenderer key={`section-${activeSection.id}`}>
