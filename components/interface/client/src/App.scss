@@ -19,8 +19,10 @@ $gray-800: #2c333f !default;
 $gray-900: #1e2129 !default;
 $black: #0f121b !default;
 
-$font-family-sans-serif: Inter, Helvetica, Arial, sans-serif;
-$font-family-monospace: "Roboto Mono", "Courier New", Courier, monospace;
+// Inter and Roboto Mono are bundled (see main.jsx) so they work offline
+$font-family-sans-serif: "Inter Variable", Inter, Helvetica, Arial, sans-serif;
+$font-family-monospace:
+  "Roboto Mono Variable", "Roboto Mono", "Courier New", Courier, monospace;
 $font-size-base: 0.875rem;
 
 $light-bg-subtle-dark: $gray-800;
@@ -108,20 +110,28 @@ li {
   }
 }
 
-div.code-block {
-  button.btn {
-    font-family: $font-family-sans-serif !important;
+.md-table {
+  display: block;
+  width: 100%;
+  margin: 1.15rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95em;
+
+  th,
+  td {
+    padding: 0.3rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
   }
 
-  // Give enough space for the copy button
-  > div {
-    &:has(+ .copy-button-container),
-    &:has(~ .copy-button-container) {
-      padding-right: 6rem !important;
-    }
+  thead th {
+    font-weight: 600;
+    border-bottom-width: 2px;
   }
 
-  .highlight-line {
-    background: rgba(255, 255, 255, 0.1);
+  tbody tr:nth-of-type(odd) {
+    background: color-mix(in srgb, currentcolor 4%, transparent);
   }
 }

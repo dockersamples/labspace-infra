@@ -11,6 +11,23 @@ import {
 import { CodeBlockAction } from "./CodeBlockAction";
 import { useTabs } from "../../../TabContext";
 import { usePrintMode } from "../../../PrintModeContext";
+import "./CodeBlock.scss";
+
+const LANGUAGE_LABELS = { dockerfile: "Dockerfile" };
+
+function getLabel({ saveAsPath, language }) {
+  if (saveAsPath) return saveAsPath;
+  return LANGUAGE_LABELS[language] ?? language;
+}
+
+function getLabelIcon({ saveAsPath, language }) {
+  const fileName = saveAsPath.split("/").pop();
+  if (language === "dockerfile" || /^Dockerfile(\..+)?$/i.test(fileName))
+    return { kind: "docker" };
+  if (saveAsPath) return { kind: "symbol", name: "draft" };
+  if (language === "bash") return { kind: "symbol", name: "terminal" };
+  return { kind: "symbol", name: "code" };
+}
 
 export function CodeBlock({ node, inline, className, children, ...props }) {
   const { activeSection } = useActiveSection();
@@ -25,6 +42,7 @@ export function CodeBlock({ node, inline, className, children, ...props }) {
 
   // These properties are populated by the codeIndexer remark plugin
   const codeIndex = node.properties.dataCodeIndex;
+  const saveAsPath = node.properties.dataSaveAsPath || "";
   const canRun =
     !printMode &&
     node.properties.dataDisplayRunButton === "true" &&
@@ -69,60 +87,75 @@ export function CodeBlock({ node, inline, className, children, ...props }) {
     );
   }
 
+  const label = getLabel({ saveAsPath, language });
+  const labelIcon = getLabelIcon({ saveAsPath, language });
+
   return (
-    <div
-      className="position-relative rounded code-block d-flex align-items-center"
-      style={{ background: "rgb(43, 43, 43)" }}
-    >
-      <SyntaxHighlighter
-        style={darcula}
-        language={language}
-        PreTag="div"
-        className="flex-grow-1 bg-none"
-        wrapLines={highlightLines.length > 0 || printMode}
-        wrapLongLines={printMode}
-        showLineNumbers={highlightLines.length > 0}
-        lineNumberStyle={{ display: "none" }}
-        lineProps={(lineNumber) => {
-          const lineProps = {
-            className: "d-block",
-          };
-          if (printMode) lineProps.className += " print-line";
+    <div className="code-block">
+      <div className="code-block-header">
+        <span className="code-block-label">
+          {labelIcon.kind === "docker" ? (
+            <span className="code-block-label-icon is-docker" aria-hidden />
+          ) : (
+            <span className="material-symbols-outlined code-block-label-icon">
+              {labelIcon.name}
+            </span>
+          )}
+          <span title={label}>{label}</span>
+        </span>
 
-          if (highlightLines.includes(lineNumber))
-            lineProps.className += " highlight-line"; // Highlight the first line (lineNumber is 1-indexed)
+        <div className="button-container">
+          {canCopy && (
+            <CodeBlockAction
+              icon="content_copy"
+              onClick={onCopyClick}
+              completedText="Copied!"
+              tooltip="Copy to clipboard"
+            />
+          )}
+          {canRun && (
+            <CodeBlockAction
+              icon="play_arrow"
+              onClick={onRunClick}
+              tooltip="Run code"
+            />
+          )}
+          {canSaveAsFile && (
+            <CodeBlockAction
+              icon="save"
+              onClick={onSaveAsClick}
+              completedText="Saved!"
+              tooltip="Save file"
+            />
+          )}
+        </div>
+      </div>
 
-          return lineProps;
-        }}
-        {...props}
-      >
-        {String(children).replace(/\n$/, "")}
-      </SyntaxHighlighter>
-      <div className="button-container align-self-stretch d-flex align-items-center">
-        {canCopy && (
-          <CodeBlockAction
-            icon="content_copy"
-            onClick={onCopyClick}
-            completedText="Copied!"
-            tooltip="Copy to clipboard"
-          />
-        )}
-        {canRun && (
-          <CodeBlockAction
-            icon="play_circle"
-            onClick={onRunClick}
-            tooltip="Run code"
-          />
-        )}
+      <div className="code-block-body">
+        <SyntaxHighlighter
+          style={darcula}
+          language={language}
+          PreTag="div"
+          className="bg-none"
+          wrapLines={highlightLines.length > 0 || printMode}
+          wrapLongLines={printMode}
+          showLineNumbers={highlightLines.length > 0}
+          lineNumberStyle={{ display: "none" }}
+          lineProps={(lineNumber) => {
+            const lineProps = {
+              className: "d-block",
+            };
+            if (printMode) lineProps.className += " print-line";
 
-        {canSaveAsFile && (
-          <CodeBlockAction
-            icon="save"
-            onClick={onSaveAsClick}
-            completedText="Saved!"
-            tooltip="Save file"
-          />
-        )}
+            if (highlightLines.includes(lineNumber))
+              lineProps.className += " highlight-line"; // Highlight the first line (lineNumber is 1-indexed)
+
+            return lineProps;
+          }}
+          {...props}
+        >
+          {String(children).replace(/\n$/, "")}
+        </SyntaxHighlighter>
       </div>
     </div>
   );

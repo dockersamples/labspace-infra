@@ -34,11 +34,15 @@ export function remarkCodeIndexer() {
         : "true";
       node.data.hProperties["data-display-copy-button"] =
         codeBlockMeta.includes("no-copy-button") ? "false" : "true";
-      node.data.hProperties["data-display-save-as-button"] = codeBlockMeta.find(
-        (m) => m.startsWith("save-as"),
-      )
+      const saveAsConfig = codeBlockMeta.find((m) => m.startsWith("save-as"));
+      node.data.hProperties["data-display-save-as-button"] = saveAsConfig
         ? "true"
         : "false";
+
+      // Only used to label the code block. The path used when actually saving
+      // the file is always read server-side from the markdown file.
+      node.data.hProperties["data-save-as-path"] =
+        saveAsConfig?.split("=")[1]?.replace(/^["']|["']$/g, "") ?? "";
     });
   };
 }

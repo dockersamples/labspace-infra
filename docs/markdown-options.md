@@ -33,6 +33,8 @@ By default, every code block will be given a "Copy code" button. Additionally, a
 
 There is also an ability to add a "Save as" button to enable easy file creation/saving.
 
+Each code block has a header showing a label and an icon: the `save-as` path if there is one, otherwise the language of the block (for example `bash` or `yaml`).
+
 ### Disabling the copy button
 
 In the cases you don't want the copy button to be made visible, add the `no-copy-button` metadata to the block.
